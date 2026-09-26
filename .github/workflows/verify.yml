@@ -48,9 +48,12 @@ jobs:
       - name: Verify native discovery and skill invocation without model credentials
         run: npm run test:native
       - run: node dist/cli.js run examples/standalone/suite.json --output results/standalone
+      - run: node examples/overview/run.mjs results/overview-example
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: standalone-report-node-${{ matrix.node }}
-          path: results/standalone
+          path: |
+            results/standalone
+            results/overview-example
           if-no-files-found: error
