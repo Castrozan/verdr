@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { importConventionalEvidence } from "../../src/conventional/import.js";
+import { importConventionalEvidence } from "../../../src/conventional/import.js";
 
 const junit = await readFile(
   new URL("./fixtures/junit.xml", import.meta.url),

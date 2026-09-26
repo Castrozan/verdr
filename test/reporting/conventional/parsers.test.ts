@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { importJunit } from "../../src/conventional/junit.js";
-import { importCobertura } from "../../src/conventional/cobertura.js";
+import { importJunit } from "../../../src/conventional/junit.js";
+import { importCobertura } from "../../../src/conventional/cobertura.js";
 
 const junit = await readFile(
   new URL("./fixtures/junit.xml", import.meta.url),
