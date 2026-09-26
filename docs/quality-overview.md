@@ -14,7 +14,7 @@ Open `results/overview-example/overview/index.html`. The example runs native Nod
 
 The [manifest schema](../src/overview/manifest.ts) is the input authority; the example writes a complete manifest beside its inputs. Paths resolve relative to the manifest. Freeze its evidence inventory and expected suite identity before evaluating results.
 
-Every entry declares an identifier, label, scope, platform, exclusions, optional target expressed as a string or `null`, and freshness window in seconds. The manifest subject identifies the repository and exact revision; artifact evidence additionally requires its expected SHA-256 digest.
+Every entry declares an identifier, label, scope, platform, exclusions, optional target expressed as a string or `null`, and freshness window in seconds. The manifest subject identifies the repository and exact revision; measured artifact evidence additionally requires its expected SHA-256 digest.
 
 | Format        | Required producer evidence                                                           | Meaning                                                                                            |
 | ------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
@@ -23,6 +23,10 @@ Every entry declares an identifier, label, scope, platform, exclusions, optional
 | `cobertura`   | XML path, source URI and run identity/timestamps                                     | Retains line/branch counts, scope and full file details; no coverage pass threshold is inferred    |
 | `unmeasured`  | Category and concrete reason                                                         | A declared gap with no execution claim                                                             |
 | `unsupported` | Category and concrete reason                                                         | A capability this configuration cannot exercise                                                    |
+| `missing`     | Category and concrete reason                                                         | Expected producer output is absent, possibly before artifact identity was established              |
+| `malformed`   | Category and concrete reason                                                         | Producer output cannot supply a usable expected inventory or run identity                          |
+
+Declared unavailable entries retain their reason and optional source URI without claiming a measurement, execution timestamp or artifact digest. Use them when a producer fails before it can supply the fields required by a measured format. If the expected identity is available, keep the measured entry so Verdr inspects its missing or malformed report directly.
 
 For `verdr`, suite provenance must declare `repository` and `revision`. The expected suite digest is SHA-256 of the parsed, defaulted suite with its resolved artifact root, before execution. The example calculates it independently of the result. A mismatched digest, provenance, missing/duplicate case, contradictory count or forged gate makes evidence incompatible. Observed incompatible identity remains visible.
 
