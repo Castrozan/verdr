@@ -51,6 +51,8 @@ export const overviewInputSchema = z.discriminatedUnion("format", [
     .strict(),
   z.object({ ...unavailableFields, format: z.literal("unmeasured") }).strict(),
   z.object({ ...unavailableFields, format: z.literal("unsupported") }).strict(),
+  z.object({ ...unavailableFields, format: z.literal("missing") }).strict(),
+  z.object({ ...unavailableFields, format: z.literal("malformed") }).strict(),
 ]);
 export const overviewManifestSchema = z
   .object({

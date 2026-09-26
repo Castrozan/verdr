@@ -48,7 +48,12 @@ export async function readEvidence(
   const evidence = emptyEvidence(input, manifest);
   if (input.sourceUri) evidence.source = { uri: input.sourceUri, sha256: null };
   let details: unknown = null;
-  if (input.format === "unmeasured" || input.format === "unsupported") {
+  if (
+    input.format === "unmeasured" ||
+    input.format === "unsupported" ||
+    input.format === "missing" ||
+    input.format === "malformed"
+  ) {
     evidence.validity = input.format;
     evidence.issues.push(input.reason);
     return { evidence, details };
