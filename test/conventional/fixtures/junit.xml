@@ -1,0 +1,9 @@
+<testsuites tests="5" failures="1" errors="1" skipped="1">
+  <testsuite name="outer"><testsuite name="unit" tests="5">
+    <testcase name="repeated &amp; safe" classname="Vector" file="vector.ts" line="4" time="0.125"><properties><property name="seed" value="42"/></properties></testcase>
+    <testcase name="repeated &amp; safe" classname="Vector" file="vector.ts" time="0"/>
+    <testcase name="fails"><failure message="expected 2">actual 3</failure></testcase>
+    <testcase name="errors"><error message="setup failed"/></testcase>
+    <testcase name="skips"><skipped message="platform unavailable"/></testcase>
+  </testsuite></testsuite>
+</testsuites>
