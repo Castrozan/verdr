@@ -41,3 +41,9 @@ JUnit retains nested suite names, class/name/file identity, line, duration, prop
 The importer accepts UTF-8 XML up to 16 MiB. Document type and entity declarations, conflicting test outcomes, duplicated coverage lines and inconsistent counters are rejected. Preserve the original report at the declared source URI; imported messages are bounded to 8192 characters each. A report containing no tests or executable lines is empty evidence.
 
 Exit zero means usable passing test evidence or usable coverage measurement. Exit one retains a JSON output with failing, errored, wholly skipped or unusable evidence. Exit two means a command/context/output error. Existing output files are never overwritten. Coverage measurement has no implied pass threshold. Freshness is evaluated at import time and must be reevaluated by consumers as time advances.
+
+JUnit setup or teardown failures may carry an explicitly empty testcase name, as
+Bats emits when setup fails before any test body runs. The importer preserves that
+empty name, the failure or error outcome, suite, message and occurrence identity.
+It does not invent successful test cases for bodies that never ran. Missing name
+attributes and unnamed successful or skipped cases remain malformed evidence.
