@@ -130,3 +130,41 @@ test("JUnit does not turn an explicit not-run status into a pass", () => {
     /Unsupported/,
   );
 });
+
+test("JUnit retains unnamed setup failures without inventing names or successful cases", () => {
+  const result = importJunit(
+    '<testsuite name="setup.bats" tests="2" failures="1" errors="1"><testcase classname="setup.bats" name=""><failure type="failure">setup_file failed</failure></testcase><testcase classname="setup.bats" name=""><error>teardown_file failed</error></testcase></testsuite>',
+  );
+  assert.deepEqual(result.counts, {
+    passed: 0,
+    failed: 1,
+    error: 1,
+    skipped: 0,
+    total: 2,
+  });
+  assert.equal(result.outcome, "error");
+  assert.deepEqual(
+    result.cases.map((item) => item.name),
+    ["", ""],
+  );
+  assert.deepEqual(
+    result.cases.map((item) => item.occurrence),
+    [1, 2],
+  );
+  assert.notEqual(result.cases[0]!.id, result.cases[1]!.id);
+  assert.deepEqual(result.cases[0]!.messages, ["setup_file failed"]);
+  assert.throws(
+    () =>
+      importJunit(
+        '<testsuite name="setup.bats"><testcase name=""/></testsuite>',
+      ),
+    /name/,
+  );
+  assert.throws(
+    () =>
+      importJunit(
+        '<testsuite name="setup.bats"><testcase><failure/></testcase></testsuite>',
+      ),
+    /name/,
+  );
+});

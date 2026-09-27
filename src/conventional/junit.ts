@@ -83,7 +83,12 @@ export function importJunit(text: string): TestMeasurement {
         throw new Error("JUnit testcase has conflicting execution status");
       const outcome: TestOutcome =
         outcomes[0]?.[1] ?? (notRun ? "skipped" : "passed");
-      const name = requiredAttribute(test, "name");
+      const name = attribute(test, "name");
+      if (
+        name === undefined ||
+        (!name.trim() && outcome !== "failed" && outcome !== "error")
+      )
+        throw new Error("Missing name attribute");
       const className = attribute(test, "classname") ?? null;
       const file = attribute(test, "file") ?? null;
       const identity = JSON.stringify([path, className, name, file]);
