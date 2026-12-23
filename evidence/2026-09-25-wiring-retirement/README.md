@@ -22,7 +22,7 @@ The [selected receipt](receipt.json) records exact configuration roots, hashes, 
 | Complete bundle                  | 418 regular files, 10,645,096 bytes; before/after digest unchanged                                 |
 | Complete canonical package       | 390 files, 530 entries, 10,640,261 bytes                                                           |
 | Actual installed identity        | 5/5 roots match the complete package: Claude, Codex, OpenCode, Pi and Hermes                       |
-| Actual native configuration      | 3/3 compositions pass: globals alone, declared interactive overlay, declared Betha overlay         |
+| Actual native configuration      | 3/3 compositions pass: globals alone, declared interactive overlay, declared client overlay        |
 | Actual native skill discovery    | 21/21 canonical origins: 19 global and two repository skills; built-in customize-opencode separate |
 | Isolated selected MCP invocation | 1/1 SonarQube list_languages call with q=python contains key py, name Python                       |
 | Existing-adapter suite           | 6/6 cases pass, zero failures/errors/not-run                                                       |

@@ -25,7 +25,7 @@ The producer handed over bundle `narsrg2v` at version `1.0.0+7eb74df3a4ed`. A la
 | Declared source preservation      | 54/54 artifacts and 383/383 files; 10,632,559 bytes and executable bits match                   |
 | Complete canonical package        | 390 files, 530 entries, 10,640,261 bytes                                                        |
 | Actual installed identity         | 5/5 roots match the complete package: Claude, Codex, OpenCode, Pi and Hermes                    |
-| Actual native configuration       | 3/3 compositions pass: globals alone, interactive overlay, Betha overlay                        |
+| Actual native configuration       | 3/3 compositions pass: globals alone, interactive overlay, client overlay                       |
 | Actual native skill discovery     | 21/21 canonical origins: 19 global and two repository skills; built-in customize-opencode apart |
 | Isolated selected MCP invocation  | 1/1 SonarQube `list_languages` call with `q=python` returns key `py`, name `Python`             |
 | Existing-adapter suite            | 6/6 cases pass, zero failures, errors or not-run                                                |

@@ -51,12 +51,12 @@
         "resolved": "/nix/store/frgi1s8drc5qa6p5aqy6323l8w4iaxrp-opencode-interactive-session-config-overlay.json",
         "sha256": "d3cad2ff45da7e6fa553d2d15ed7a283dc448f7b5bb5bbacbf2fa8a9a1cdfaa2"
       },
-      "betha": {
-        "resolved": "/nix/store/b31pi22isjby9izdvc9py838jfpdqq20-opencode-workspace-profile-betha-config-overlay.json",
+      "client": {
+        "resolved": "/nix/store/b31pi22isjby9izdvc9py838jfpdqq20-opencode-workspace-profile-client-config-overlay.json",
         "sha256": "d3cad2ff45da7e6fa553d2d15ed7a283dc448f7b5bb5bbacbf2fa8a9a1cdfaa2"
       }
     },
-    "compositions": ["global", "interactive", "betha"],
+    "compositions": ["global", "interactive", "client"],
     "compositionsPassed": 3,
     "basePreferencesPreserved": 8,
     "timeoutMs": {

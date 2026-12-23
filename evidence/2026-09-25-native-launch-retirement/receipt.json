@@ -159,8 +159,8 @@
           "overlayInstructionsPresent": true
         },
         {
-          "scope": "betha",
-          "overlay": "/nix/store/z6p7z2n1f9wssdmbdqx6iiy75b09p7rn-opencode-workspace-profile-betha-config-overlay.json",
+          "scope": "client",
+          "overlay": "/nix/store/z6p7z2n1f9wssdmbdqx6iiy75b09p7rn-opencode-workspace-profile-client-config-overlay.json",
           "exactMcpComposition": true,
           "serverTimeoutMs": {
             "plugin.dotfiles.chrome-devtools": 120000,
@@ -185,7 +185,7 @@
         "/Users/lucas.zanoni/.config/opencode/opencode.json": "6aa69564de9ee524da05a550f4cf0ebdf5dee03c1a9209d4db8877ca3304e2a9",
         "/Users/lucas.zanoni/.config/opencode/opencode.jsonc": "8b34769f9f89feb8d10ae9c3dc3b4856ffdd23f79feb5dc40040e44fecd8e3cd",
         "/nix/store/i51yd3xnqxwlwrgk01ha2w5v2a77sgv5-opencode-interactive-session-config-overlay.json": "fef875213c509f8fc469db6f1a12998d590c94497390abd15573040d6d6b88ae",
-        "/nix/store/z6p7z2n1f9wssdmbdqx6iiy75b09p7rn-opencode-workspace-profile-betha-config-overlay.json": "fef875213c509f8fc469db6f1a12998d590c94497390abd15573040d6d6b88ae"
+        "/nix/store/z6p7z2n1f9wssdmbdqx6iiy75b09p7rn-opencode-workspace-profile-client-config-overlay.json": "fef875213c509f8fc469db6f1a12998d590c94497390abd15573040d6d6b88ae"
       },
       "inputsUnchanged": true,
       "network": "denied",
