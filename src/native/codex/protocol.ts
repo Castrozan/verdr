@@ -51,13 +51,14 @@ export async function queryCodex<Result>(
       try {
         const message = JSON.parse(line) as {
           id?: number;
+          method?: string;
           result?: unknown;
           error?: unknown;
         };
-        const request =
-          message.id === undefined ? undefined : pending.get(message.id);
+        if (message.id === undefined || message.method !== undefined) continue;
+        const request = pending.get(message.id);
         if (!request) continue;
-        pending.delete(message.id!);
+        pending.delete(message.id);
         if (message.error)
           request.reject(
             new Error(`Codex protocol error: ${JSON.stringify(message.error)}`),
